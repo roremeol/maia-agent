@@ -1,0 +1,22 @@
+.next
+node_modules
+
+# mac files
+**/**.DS_Store
+
+# python compiled files
+**/__pycache__
+
+# chakra-extra/ui
+**/chakra-extra/ui/*.jsx
+!**/chakra-extra/ui/toaster.jsx
+!**/chakra-extra/ui/skeleton.jsx
+
+#restrict data
+.env.development
+.env.homologation
+.env.production
+
+# downloaded geolocation database
+infra/data/*.mmdb
+infra/data/.geoipupdate.lock

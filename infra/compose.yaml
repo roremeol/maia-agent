@@ -1,0 +1,39 @@
+services:
+  database:
+    container_name: "postgres-dev"
+    image: postgres:16-alpine
+    restart: no
+    env_file:
+      - ../.env.development
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mailcatcher:
+    container_name: "mailcatcher"
+    image: "sj26/mailcatcher"
+    env_file:
+      - ../.env.development
+    expose:
+      - "${EMAIL_SMTP_PORT}"
+      - "${EMAIL_HTTP_PORT}"
+    ports:
+      - "${EMAIL_SMTP_PORT}:1025"
+      - "${EMAIL_HTTP_PORT}:1080"
+
+  ngrok:
+    container_name: "ngrok"
+    image: ngrok/ngrok:latest
+    command:
+      - "http"
+      - "http://host.docker.internal:3000"
+    env_file:
+      - ../.env.development
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN}
+    ports:
+      - "4040:4040" # Porta para acessar a UI do ngrok
