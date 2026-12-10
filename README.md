@@ -1,4 +1,10 @@
-# Base Web App
+# MAIA Agent
+
+Produto independente de atendimento e vendas assistidas para lojas. O plano de construção está no [ROADMAP.md](ROADMAP.md); decisões e contratos iniciais estão nos documentos `HANDOFF*.md`.
+
+Este repositório começou como um derivado de [`base_web_app`](https://github.com/roremeol/base_web_app). O código abaixo ainda é a base técnica e não representa capacidades do MAIA já implementadas. Siga os gates do roadmap antes de expor dados reais ou atendimento público.
+
+## Base Web App (documentação original)
 
 Boilerplate para iniciar aplicações web e APIs com Next.js (App Router), React, Chakra UI e PostgreSQL. Inclui cadastro de usuários, sessões, migrações, consultas parametrizadas, observabilidade e testes com Jest. É um ponto de partida: regras de negócio, permissões e integrações precisam ser adaptadas para cada produto.
 

@@ -1,5 +1,5 @@
 {
-  "name": "base-web-app",
+  "name": "maia-agent",
   "version": "1.0.0",
   "description": "Sistema base para desenvolvimento de quaquer web app usando NextJS e React/Chakra UI",
   "main": "index.js",
